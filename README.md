@@ -7,10 +7,10 @@ copy of a previous Delphi study app; that study's content has been removed.
 
 ## Phase 1
 
-1. **Register** — name, email, profession, years of experience, country, consent.
-2. **Background** to the project.
-3. **The Delphi process** — how the study will run.
-4. **One open question** — what would you want to see from a Full Automation challenge?
+1. **Background** to the project.
+2. **The Delphi process**: how the study will run.
+3. **Register**: name, email, profession, years of experience, country, consent. Participants see what they are signing up to before registering.
+4. **One open question**: what would you want to see from a Full Automation challenge?
 
 Answers are kept in the participant's browser as they go and inserted into Supabase
 when they register and when they submit.

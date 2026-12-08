@@ -31,8 +31,8 @@ const CONFIG = {
   SHOW_DRAFT_FLAGS: true
 };
 const STORAGE_KEY = `delphi_fullauto_phase${CONFIG.PHASE}_${CONFIG.INSTRUMENT_VERSION}`;
-const STAGES = ['register', 'background', 'process', 'question', 'done'];
-const STEP_LABELS = { background: 'Background', process: 'The Delphi process', question: 'Your answer' };
+const STAGES = ['background', 'process', 'register', 'question', 'done'];
+const STEP_LABELS = { background: 'Background', process: 'The Delphi process', register: 'Register', question: 'Your answer' };
 
 // ============================================================================
 // 2. STATE
@@ -43,7 +43,7 @@ let state = initialState();
 
 function initialState() {
   return {
-    stage: 'register',
+    stage: 'background',
     attemptId: makeId(),
     phase: CONFIG.PHASE,
     participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', consent: false },
@@ -99,7 +99,7 @@ function loadState() {
 
 function flashSaved() {
   const el = document.getElementById('save-indicator');
-  if (!el || state.stage === 'register' || state.stage === 'done') return;
+  if (!el || state.stage !== 'question') return;
   el.textContent = 'Saved in this browser';
   el.classList.remove('hidden');
 }
@@ -115,9 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
   bindEvents();
   const saved = loadState();
   if (saved) state = saved;
-  if (!STAGES.includes(state.stage)) state.stage = 'register';
-  // Never skip registration: a saved copy without details goes back to the form.
-  if (state.stage !== 'register' && !state.registeredAt) state.stage = 'register';
+  if (!STAGES.includes(state.stage)) state.stage = 'background';
+  // Never skip registration: the question needs a registered participant.
+  if ((state.stage === 'question' || state.stage === 'done') && !state.registeredAt) state.stage = 'register';
   showStage(state.stage);
 });
 
@@ -144,7 +144,7 @@ function showStage(stage) {
   if (STEP_LABELS[stage] && !state.pagesViewed[stage]) state.pagesViewed[stage] = new Date().toISOString();
   saveState(); // a refresh returns to the same page
   STAGES.forEach((s) => document.getElementById(`stage-${s}`).classList.toggle('hidden', s !== stage));
-  document.getElementById('save-indicator').classList.toggle('hidden', stage === 'register' || stage === 'done');
+  document.getElementById('save-indicator').classList.toggle('hidden', stage !== 'question');
   renderSteps();
   if (stage === 'register') renderRegister();
   if (stage === 'question') renderQuestion();
@@ -247,7 +247,7 @@ async function insertRow(row) {
 }
 
 function sendRegistration() {
-  if (!supabaseClient || state.registrationSent) return;
+  if (!supabaseClient || state.registrationSent || !state.registeredAt) return;
   state.seq += 1;
   const row = buildRow('registered');
   const attempt = state.attemptId;
@@ -332,14 +332,15 @@ function bindEvents() {
     if (!state.registeredAt) state.registeredAt = new Date().toISOString();
     if (changed) state.registrationSent = false; // record corrected details
     sendRegistration();
-    showStage('background');
+    showStage('question');
   });
 
   // Back / next buttons on the information pages
   document.querySelectorAll('[data-go]').forEach((b) =>
     b.addEventListener('click', () => {
       if (!state.registrationSent) sendRegistration(); // retry if the first attempt failed
-      showStage(b.dataset.go);
+      // The question page needs a registered participant.
+      showStage(b.dataset.go === 'question' && !state.registeredAt ? 'register' : b.dataset.go);
     })
   );
 
@@ -365,6 +366,6 @@ function bindEvents() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
     state = initialState();
     document.getElementById('clear-confirm').classList.add('hidden');
-    showStage('register');
+    showStage('background');
   });
 }

@@ -19,7 +19,7 @@ create table if not exists public.full_automation_responses (
   registered_at      timestamptz,
   client_saved_at    timestamptz,
   responses          jsonb not null default '{}'::jsonb,  -- { "P1_Q1": { question, text, first_answered_at, last_answered_at } }
-  pages_viewed       jsonb not null default '{}'::jsonb   -- { background, process, question: ISO time first viewed }
+  pages_viewed       jsonb not null default '{}'::jsonb   -- { background, process, register, question: ISO time first viewed }
 );
 
 alter table public.full_automation_responses enable row level security;
