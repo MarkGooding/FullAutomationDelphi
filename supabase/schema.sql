@@ -29,7 +29,8 @@ create policy "anon can insert" on public.full_automation_responses
   for insert to anon with check (true);
 
 -- Latest submitted answer per participant (read this from the dashboard / service role).
-create or replace view public.full_automation_phase1_latest as
+create or replace view public.full_automation_phase1_latest
+  with (security_invoker = true) as
 select distinct on (participant_email)
   participant_email, participant_name, profession, profession_other,
   years_experience, country, created_at as submitted_at,
@@ -39,7 +40,8 @@ where phase = 1 and event = 'submitted'
 order by participant_email, created_at desc;
 
 -- Everyone who registered, whether or not they have answered yet.
-create or replace view public.full_automation_participants as
+create or replace view public.full_automation_participants
+  with (security_invoker = true) as
 select distinct on (participant_email)
   participant_email, participant_name, profession, profession_other,
   years_experience, country, min(created_at) over (partition by participant_email) as first_registered_at
