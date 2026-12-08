@@ -19,7 +19,7 @@ const CONFIG = {
 
   // From Supabase > Project Settings > API (the publishable / anon key).
   // Set these to this study's own Supabase project; see supabase/schema.sql.
-  SUPABASE_URL: 'YOUR_SUPABASE_URL',
+  SUPABASE_URL: 'https://luenkvuoefcfamaprkrz.supabase.co',
   SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
   SUPABASE_TABLE: 'full_automation_responses',
 
