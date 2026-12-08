@@ -1,2 +1,41 @@
-# AUTO-RTP Delphi
-What do clinicians want to know
+# Full Automation Delphi
+
+What do clinicians want from full automation of radiotherapy planning?
+
+A static web page (GitHub Pages) for a Delphi study. This repository started as a
+copy of a previous Delphi study app; that study's content has been removed.
+
+## Phase 1
+
+1. **Register** — name, email, profession, years of experience, country, consent.
+2. **Background** to the project.
+3. **The Delphi process** — how the study will run.
+4. **One open question** — what would you want to see from a Full Automation challenge?
+
+Answers are kept in the participant's browser as they go and inserted into Supabase
+when they register and when they submit.
+
+## Editing the text
+
+All participant-facing text is in `index.html`. Placeholder text is marked with an
+`<!-- EDIT ME -->` comment and shows a yellow **Draft text** flag on the page. When the
+text is final, set `SHOW_DRAFT_FLAGS: false` in `app.js`.
+
+If you change the question wording after the study opens, bump `INSTRUMENT_VERSION` in `app.js`.
+
+## Setting up the database
+
+1. Create a Supabase project for this study.
+2. Run `supabase/schema.sql` in the SQL Editor.
+3. Put the project URL and publishable (anon) key into `CONFIG` at the top of `app.js`.
+
+The view `full_automation_phase1_latest` gives the latest answer per participant;
+`full_automation_participants` lists everyone who registered.
+
+## Running locally
+
+```
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000.
