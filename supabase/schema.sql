@@ -19,7 +19,7 @@ create table if not exists public.full_automation_responses (
   affiliation        text,   -- optional; added 2026-12-08
   registered_at      timestamptz,
   client_saved_at    timestamptz,
-  responses          jsonb not null default '{}'::jsonb,  -- { "P1_Q1": { question, text, first_answered_at, last_answered_at } }
+  responses          jsonb not null default '{}'::jsonb,  -- { "P1_Q1": { question, suggestions: [..up to 3], text, first_answered_at, last_answered_at } }
   pages_viewed       jsonb not null default '{}'::jsonb   -- { background, process, register, question: ISO time first viewed }
 );
 
@@ -59,6 +59,24 @@ select distinct on (participant_email)
   affiliation
 from public.full_automation_responses
 order by participant_email, created_at desc;
+
+-- One row per Phase 1 suggestion (from each participant's latest submission),
+-- ready for clustering into statements.
+create or replace view public.full_automation_phase1_suggestions
+  with (security_invoker = true) as
+select l.participant_email, l.participant_name, l.profession, l.country, l.affiliation,
+       s.ordinality as suggestion_no, s.value as suggestion
+from (
+  select distinct on (participant_email) *
+  from public.full_automation_responses
+  where phase = 1 and event = 'submitted'
+  order by participant_email, created_at desc
+) l
+cross join lateral jsonb_array_elements_text(coalesce(l.responses -> 'P1_Q1' -> 'suggestions', '[]'::jsonb))
+  with ordinality as s(value, ordinality);
+
+revoke all on public.full_automation_phase1_suggestions from anon, authenticated;
+grant select on public.full_automation_phase1_suggestions to service_role;
 
 revoke all on public.full_automation_phase1_latest from anon, authenticated;
 revoke all on public.full_automation_participants from anon, authenticated;

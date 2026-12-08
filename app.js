@@ -12,7 +12,7 @@ const CONFIG = {
   PHASE: 1,
   // Change whenever you change the question wording, so each answer records
   // which wording was answered.
-  INSTRUMENT_VERSION: '2026-12-08',
+  INSTRUMENT_VERSION: '2026-12-08b', // b: up to three suggestions about evidence
 
   // Phase 1 question. Keep the id stable once the study is live.
   QUESTION_ID: 'P1_Q1',
@@ -23,8 +23,9 @@ const CONFIG = {
   SUPABASE_ANON_KEY: 'sb_publishable_kfhIaucAgiD1OXsfmtZ63Q_S-JusTgH',
   SUPABASE_TABLE: 'full_automation_responses',
 
-  ANSWER_MIN_LENGTH: 1,
-  ANSWER_MAX_LENGTH: 10000,
+  SUGGESTION_COUNT: 3,          // answer boxes; at least one is required
+  SUGGESTION_MAX_LENGTH: 1500,  // characters per box
+  SUGGESTION_LONG_WORDS: 60,    // show a 'keep it brief' nudge above this
 
   // Shows the yellow "Draft text" flags on placeholder copy in index.html.
   // Set to false once the text has been finalised.
@@ -32,7 +33,7 @@ const CONFIG = {
 };
 const STORAGE_KEY = `delphi_fullauto_phase${CONFIG.PHASE}_${CONFIG.INSTRUMENT_VERSION}`;
 const STAGES = ['intro', 'background', 'process', 'register', 'question', 'done'];
-const STEP_LABELS = { background: 'Background', process: 'The Delphi process', register: 'Register', question: 'Your answer' };
+const STEP_LABELS = { background: 'Background', process: 'The Delphi process', register: 'Register', question: 'Your suggestions' };
 
 // ============================================================================
 // 2. STATE
@@ -47,7 +48,7 @@ function initialState() {
     attemptId: makeId(),
     phase: CONFIG.PHASE,
     participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', affiliation: '', consent: false },
-    answer: '',
+    answers: ['', '', ''], // one per suggestion box
     answerFirstAt: null,
     answerLastAt: null,
     pagesViewed: {}, // { background: iso, process: iso, question: iso }
@@ -89,7 +90,8 @@ function loadState() {
       ...base,
       ...saved,
       participant: { ...base.participant, ...(saved.participant || {}) },
-      pagesViewed: saved.pagesViewed || {}
+      pagesViewed: saved.pagesViewed || {},
+      answers: base.answers.map((_, i) => (Array.isArray(saved.answers) && saved.answers[i]) || '')
     };
   } catch (e) {
     console.warn('Could not read the saved copy:', e);
@@ -110,7 +112,7 @@ function flashSaved() {
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.js-phase').forEach((el) => (el.textContent = CONFIG.PHASE));
   document.body.classList.toggle('hide-draft-flags', !CONFIG.SHOW_DRAFT_FLAGS);
-  document.getElementById('input-answer').maxLength = CONFIG.ANSWER_MAX_LENGTH;
+  document.querySelectorAll('[data-suggestion]').forEach((el) => (el.maxLength = CONFIG.SUGGESTION_MAX_LENGTH));
   initSupabase();
   bindEvents();
   const saved = loadState();
@@ -185,16 +187,24 @@ function toggleProfessionOther() {
   document.getElementById('profession-other-wrap').classList.toggle('block', other);
 }
 
+const suggestions = () => state.answers.map((a) => (a || '').trim()).filter(Boolean);
+const wordCount = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+
 function renderQuestion() {
-  document.getElementById('input-answer').value = state.answer;
+  document.querySelectorAll('[data-suggestion]').forEach((el) => (el.value = state.answers[el.dataset.suggestion - 1] || ''));
   document.getElementById('submit-error').classList.add('hidden');
   updateAnswerCount();
 }
 
 function updateAnswerCount() {
-  const n = state.answer.trim() ? state.answer.trim().split(/\s+/).length : 0;
-  document.getElementById('answer-count').textContent = `${n} ${n === 1 ? 'word' : 'words'}`;
-  document.getElementById('btn-submit').disabled = state.answer.trim().length < CONFIG.ANSWER_MIN_LENGTH;
+  state.answers.forEach((a, i) => {
+    const n = wordCount(a || '');
+    const count = document.querySelector(`.js-count[data-for="${i + 1}"]`);
+    if (count) count.textContent = n ? `${n} ${n === 1 ? 'word' : 'words'}` : '';
+    const long = document.querySelector(`.js-long[data-for="${i + 1}"]`);
+    if (long) long.classList.toggle('hidden', n <= CONFIG.SUGGESTION_LONG_WORDS);
+  });
+  document.getElementById('btn-submit').disabled = suggestions().length === 0;
 }
 
 function renderDone() {
@@ -202,7 +212,14 @@ function renderDone() {
   const when = state.submittedAt ? new Date(state.submittedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' }) : '';
   document.getElementById('done-meta').textContent = `${p.name} · Phase ${CONFIG.PHASE} · submitted ${when} · reference ${state.attemptId}`;
   document.getElementById('done-question').textContent = document.getElementById('question-text').textContent;
-  document.getElementById('done-answer').textContent = state.answer.trim();
+  const list = document.getElementById('done-answer');
+  list.innerHTML = '';
+  suggestions().forEach((t) => {
+    const li = document.createElement('li');
+    li.className = 'whitespace-pre-line';
+    li.textContent = t;
+    list.appendChild(li);
+  });
 }
 
 // ============================================================================
@@ -213,7 +230,7 @@ function renderDone() {
 // ============================================================================
 function buildRow(event) {
   const p = state.participant;
-  const answer = state.answer.trim();
+  const items = suggestions();
   return {
     attempt_id: state.attemptId,
     phase: CONFIG.PHASE,
@@ -229,11 +246,14 @@ function buildRow(event) {
     affiliation: p.affiliation || null,
     registered_at: state.registeredAt,
     client_saved_at: new Date().toISOString(),
-    responses: answer
+    // responses.P1_Q1.suggestions holds the separate suggestions in order;
+    // text joins them for a quick read in the dashboard.
+    responses: items.length
       ? {
           [CONFIG.QUESTION_ID]: {
             question: document.getElementById('question-text').textContent.trim(),
-            text: answer,
+            suggestions: items,
+            text: items.map((t, i) => `${i + 1}. ${t}`).join('\n\n'),
             first_answered_at: state.answerFirstAt,
             last_answered_at: state.answerLastAt
           }
@@ -267,10 +287,10 @@ async function submitAnswer() {
   const btn = document.getElementById('btn-submit');
   const errBox = document.getElementById('submit-error');
   errBox.classList.add('hidden');
-  if (state.answer.trim().length < CONFIG.ANSWER_MIN_LENGTH) return;
+  if (suggestions().length === 0) return;
 
   if (!supabaseClient) {
-    errBox.textContent = 'Your answer could not be sent because the database connection is not set up. Your answer is still saved in this browser. Please contact the study team.';
+    errBox.textContent = 'Your suggestions could not be sent because the database connection is not set up. They are still saved in this browser. Please contact the study team.';
     errBox.classList.remove('hidden');
     return;
   }
@@ -287,10 +307,10 @@ async function submitAnswer() {
   } catch (err) {
     console.error('Submission failed:', err);
     saveState();
-    errBox.textContent = 'Your answer could not be sent. Please check your internet connection and try again. Your answer is still saved in this browser.';
+    errBox.textContent = 'Your suggestions could not be sent. Please check your internet connection and try again. They are still saved in this browser.';
     errBox.classList.remove('hidden');
   } finally {
-    btn.textContent = 'Submit my answer';
+    btn.textContent = 'Submit my suggestions';
     updateAnswerCount();
   }
 }
@@ -347,14 +367,14 @@ function bindEvents() {
     })
   );
 
-  document.getElementById('input-answer').addEventListener('input', (e) => {
-    state.answer = e.target.value;
+  document.querySelectorAll('[data-suggestion]').forEach((el) => el.addEventListener('input', (e) => {
+    state.answers[e.target.dataset.suggestion - 1] = e.target.value;
     const now = new Date().toISOString();
     if (!state.answerFirstAt) state.answerFirstAt = now;
     state.answerLastAt = now;
     updateAnswerCount();
     saveStateSoon();
-  });
+  }));
 
   // Flush a pending save if the page is closed or reloaded mid-typing.
   window.addEventListener('pagehide', () => { clearTimeout(saveTimer); saveState(); });
