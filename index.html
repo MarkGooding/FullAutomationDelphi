@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clinical Equivalence of Target Contours — Delphi</title>
+  <title>Full Automation of Radiotherapy Planning — Delphi Phase 1</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,19 +17,21 @@
       }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
-    .scale-btn { transition: border-color .12s, background-color .12s; }
+    /* "Draft text" flags on placeholder copy. Turn off with CONFIG.SHOW_DRAFT_FLAGS in app.js. */
+    .draft-flag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+                  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
+    .hide-draft-flags .draft-flag { display: none; }
+    .prose-study p + p { margin-top: .75rem; }
     @media print {
       header, .no-print { display: none !important; }
       body { background: #fff; }
       main { padding: 0 !important; max-width: none !important; }
       .print-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
-      .print-item { break-inside: avoid; }
     }
   </style>
 </head>
@@ -38,8 +40,8 @@
   <header class="bg-brand-navy text-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="min-w-0">
-        <h1 class="font-bold text-base sm:text-lg leading-tight truncate">Clinical equivalence of target contours</h1>
-        <p class="text-xs text-sky-200">Delphi Round <span class="js-round">1</span></p>
+        <h1 class="font-bold text-base sm:text-lg leading-tight truncate">Full automation of radiotherapy planning</h1>
+        <p class="text-xs text-sky-200">Delphi study · Phase <span class="js-phase">1</span></p>
       </div>
       <span id="save-indicator" class="hidden text-[11px] text-sky-200 shrink-0" aria-live="polite"></span>
     </div>
@@ -47,68 +49,38 @@
 
   <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8">
 
-    <div id="loading-state" class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-      <div class="inline-block w-8 h-8 border-4 border-brand-teal border-t-transparent rounded-full animate-spin mb-3"></div>
-      <p class="text-sm text-slate-600">Loading the survey…</p>
-    </div>
-
-    <div id="error-state" class="hidden bg-white rounded-2xl border border-red-200 p-6">
-      <h2 class="font-bold text-slate-900">The survey could not be loaded</h2>
-      <p id="error-message" class="text-sm text-slate-600 mt-1"></p>
-    </div>
+    <!-- Step indicator (hidden on the registration and thank-you pages) -->
+    <nav id="steps" class="hidden mb-5" aria-label="Progress">
+      <ol class="flex items-center gap-2 text-xs font-semibold text-slate-500"></ol>
+    </nav>
 
     <!-- ============================================================ -->
-    <!-- LANDING PAGE                                                  -->
+    <!-- 1. REGISTRATION                                               -->
     <!-- ============================================================ -->
-    <section id="stage-welcome" class="hidden space-y-6">
+    <section id="stage-register" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Delphi Round <span class="js-round">1</span></p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">Clinical equivalence of target contours</h2>
-        <p class="text-sm text-slate-500 mt-2"><span id="count-statements">–</span> statements and <span id="count-questions">–</span> short questions · <span data-show-round="1">Allow about 20 minutes</span><span data-show-round="2" class="hidden">Allow about 25 minutes</span></p>
-
-        <h3 class="text-sm font-bold text-slate-900 mt-6">About this survey</h3>
-        <div class="text-sm text-slate-700 leading-relaxed space-y-3 mt-2">
-          <p>We are investigating how to distinguish acceptable and expected variation in target contours from differences that require clinically relevant correction. The proposed evaluation bandwidth represents variation using inner and outer contours. However, how to interpret this is a topic prone to discussion. This survey asks how this range should be interpreted, how it could be constructed, and what evidence would support its use.</p>
-          <p>The statements are proposals to test, not established recommendations. Agreement and disagreement are equally useful. The focus is on autosegmentation of target volumes; organs at risk are considered indirectly through the effects of target contour changes.</p>
-          <p data-show-round="1">There are two planned rounds. Round 1 will provide each person a set of statements to rate, and comment, as appropriate.  Round 2 will provide anonymised group results for consideration as a group. You will then rate the statements again. Differences of opinion remaining after Round 2 will be reported.</p>
-          <p data-show-round="2" class="hidden">This is Round <span class="js-round">2</span>. Each statement is shown with the anonymised Round <span class="js-prev-round">1</span> results: how the panel rated it, a summary of the comments and the comments themselves. All statements are presented again, including those that reached consensus. Please consider the group's views and rate each statement again; you may keep or change your previous rating. A few revised statements have been added in response to comments. Differences of opinion remaining after this round will be reported.</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Delphi study · Phase <span class="js-phase">1</span></p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">What do clinicians want from full automation of radiotherapy planning?</h2>
+        <p class="text-sm text-slate-500 mt-2">Three short pages and one open question · Allow about 10 minutes</p>
+        <div class="text-sm text-slate-700 leading-relaxed mt-4 prose-study">
+          <!-- EDIT ME: short welcome text -->
+          <p><span class="draft-flag">Draft text</span> Thank you for your interest in this study. We are asking clinicians and other radiotherapy professionals what they would want to see from a challenge that tests fully automated radiotherapy treatment planning. Please register below so we know who is taking part. You will then read some background to the project and an explanation of the Delphi process, before answering a single open question.</p>
         </div>
-
-        <h3 class="text-sm font-bold text-slate-900 mt-6">How to respond</h3>
-        <ol class="text-sm text-slate-700 leading-relaxed list-decimal pl-5 space-y-1.5 mt-2">
-          <li>Statements are shown one at a time, section by section.</li>
-          <li data-show-round="2" class="hidden">Read the Round <span class="js-prev-round">1</span> group result shown with each statement; open “Comments” to read what panel members wrote.</li>
-          <li>Rate each statement independently, as written. If it depends on a particular site, target type or clinical setting, explain that in the comment box.</li>
-          <li data-show-round="2" class="hidden">Statements marked <strong>Revised in Round <span class="js-round">2</span></strong> are reworded in response to comments; rate them as new statements. The results shown with them are for the original wording.</li>
-          <li>Choose <strong>U</strong> when you cannot judge a statement.</li>
-          <li>Comments are optional and welcome: caveats, conditions, or other perspectives to consider.</li>
-          <li>You can review and change any answer before submitting. Your answers are kept in this browser as you go, so you can close the page and return on the same device and browser.</li>
-        </ol>
-
-        <h3 class="text-sm font-bold text-slate-900 mt-6">Rating scale</h3>
-        <div class="mt-2 overflow-hidden rounded-xl border border-slate-200">
-          <table class="w-full text-sm">
-            <tbody id="scale-table" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-        <p class="text-xs text-slate-500 mt-2">A neutral view (3) and inability to judge (U) will be analysed separately.</p>
       </div>
 
-      <!-- Round 2 onwards: summary of the previous round's results (filled by app.js) -->
-      <div id="previous-round" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
-
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <h3 class="text-lg font-bold text-brand-navy">About you</h3>
-        <p class="text-xs text-slate-500 mt-1">Used to check the balance of the panel and to link your Round 1 and Round 2 responses. Other panel members will not see your identity.</p>
+        <h3 class="text-lg font-bold text-brand-navy">Register to take part</h3>
+        <p class="text-xs text-slate-500 mt-1">Used to check the balance of the panel and to link your answers across the phases of the study. Other panel members will not see your identity.</p>
 
         <details class="mt-4 bg-slate-50 rounded-xl border border-slate-200">
           <summary class="px-4 py-3 text-sm font-semibold text-slate-700 cursor-pointer select-none">Privacy notice — how your data is used</summary>
-          <div id="privacy-notice" class="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed space-y-2 border-t border-slate-200">
-            <p>Your name, email, profession, region, years of experience and reponses will be kept for the duration of this project, and may influence abstract and paper submission. Your data can be deleted at anytime on request. </p>
+          <div class="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed space-y-2 border-t border-slate-200">
+            <!-- EDIT ME: privacy notice (copied from the previous study; check it suits this one) -->
+            <p><span class="draft-flag">Check text</span> Your name, email, profession, country, years of experience and responses will be kept for the duration of this project, and may inform abstract and paper submissions. Responses will be reported anonymously. Your data can be deleted at any time on request.</p>
           </div>
         </details>
 
-        <form id="start-form" class="mt-5 space-y-4" novalidate>
+        <form id="register-form" class="mt-5 space-y-4" novalidate>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="block">
               <span class="block text-sm font-medium text-slate-700 mb-1">Full name <span class="text-red-500">*</span></span>
@@ -117,7 +89,7 @@
             <label class="block">
               <span class="block text-sm font-medium text-slate-700 mb-1">Email address <span class="text-red-500">*</span></span>
               <input id="input-email" type="email" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
-              <span class="block text-[11px] text-slate-400 mt-1">Use the same address in Round 2.</span>
+              <span class="block text-[11px] text-slate-400 mt-1">Please use the same address in later phases.</span>
             </label>
             <label class="block">
               <span class="block text-sm font-medium text-slate-700 mb-1">Profession <span class="text-red-500">*</span></span>
@@ -158,77 +130,136 @@
 
           <div id="form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700" role="alert"></div>
 
-          <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-brand-navy hover:bg-brand-teal text-white font-semibold text-sm shadow-sm transition">Begin →</button>
+          <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-brand-navy hover:bg-brand-teal text-white font-semibold text-sm shadow-sm transition">Register and continue →</button>
         </form>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- ONE STATEMENT AT A TIME                                       -->
+    <!-- 2. BACKGROUND                                                 -->
     <!-- ============================================================ -->
-    <section id="stage-survey" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-5 py-4">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-          <span id="progress-text"></span>
-          <button id="btn-to-review" type="button" class="text-brand-teal hover:underline">Review all answers</button>
+    <section id="stage-background" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 1 of 3</p>
+        <h2 class="text-2xl font-bold text-brand-navy mt-1">Background to the project</h2>
+        <!-- EDIT ME: background to the project. Replace this placeholder text. -->
+        <p class="mt-3"><span class="draft-flag">Draft text — to be replaced</span></p>
+        <div class="text-sm text-slate-700 leading-relaxed mt-3 prose-study">
+          <p>Automation is already part of radiotherapy planning. Auto-segmentation of organs at risk, knowledge-based planning and scripted or protocol-based optimisation are in routine use in many centres. Each of these tools automates one step, and a person still links the steps together, reviews the output and decides when a plan is ready.</p>
+          <p>Full automation goes further: a system that takes a patient's imaging and prescription and produces a deliverable treatment plan, from contours to final dose, with people reviewing and approving the result rather than building it. Research systems that do this already exist, but there is no shared way to compare them or to judge whether they are ready for clinical use.</p>
+          <p>We plan to organise an open challenge in which teams submit fully automated planning solutions that are tested on a common set of patient cases. For such a challenge to be useful, it has to measure what matters to the clinicians who would use these systems, not only what is easy to compute.</p>
+          <p>This study asks you, as a clinical expert, what a Full Automation challenge should test, report and reward. Your answers will shape the design of the challenge: the disease sites and cases included, the tasks set, and how results are evaluated.</p>
         </div>
-        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-2">
-          <div id="progress-bar" class="bg-brand-teal h-full rounded-full transition-all" style="width:0%"></div>
-        </div>
-        <nav id="section-chips" class="flex flex-wrap gap-1.5 mt-3" aria-label="Sections"></nav>
       </div>
-
-      <div id="item-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
-
-      <div id="item-warning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-medium text-amber-900" role="alert"></div>
-
       <div class="flex items-center justify-between">
-        <button id="btn-prev" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none">← Previous</button>
-        <button id="btn-next" type="button" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold shadow-sm">Next →</button>
+        <button type="button" data-go="register" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← Your details</button>
+        <button type="button" data-go="process" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold shadow-sm">Next: the Delphi process →</button>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- REVIEW AND SUBMIT                                             -->
+    <!-- 3. THE DELPHI PROCESS                                         -->
     <!-- ============================================================ -->
-    <section id="stage-review" class="hidden space-y-5">
+    <section id="stage-process" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-brand-navy">Review your answers</h2>
-        <p class="text-sm text-slate-600 mt-1">Select <strong>Edit</strong> to change any answer. Nothing is final until you submit.</p>
-        <div id="review-missing" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-medium text-amber-900"></div>
-        <div id="review-list" class="mt-5 space-y-6"></div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 2 of 3</p>
+        <h2 class="text-2xl font-bold text-brand-navy mt-1">How the Delphi process will work</h2>
+        <!-- EDIT ME: description of the Delphi process. Replace this placeholder text (number of rounds, timings, thresholds). -->
+        <p class="mt-3"><span class="draft-flag">Draft text — to be replaced</span></p>
+        <div class="text-sm text-slate-700 leading-relaxed mt-3 prose-study">
+          <p>A Delphi study is a structured way of reaching agreement among a panel of experts. Panel members answer independently and anonymously over several rounds, and see a summary of the group's views between rounds, so that everyone's opinion counts equally and no single voice dominates.</p>
+        </div>
+        <ol class="mt-5 space-y-4">
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">1</span>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              <p class="font-semibold text-slate-900">Phase 1 — open question (now)</p>
+              <p>You answer one open question in your own words: what would you want to see from a Full Automation challenge? There are no right or wrong answers, and no limit on what you can raise.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-teal text-white text-sm font-bold flex items-center justify-center">2</span>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              <p class="font-semibold text-slate-900">Analysis and statements</p>
+              <p>The study team groups the answers into themes and turns them into a set of clear statements about what the challenge should include.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-teal text-white text-sm font-bold flex items-center justify-center">3</span>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              <p class="font-semibold text-slate-900">Rating rounds</p>
+              <p>In later rounds you rate how strongly you agree with each statement and can add comments. After each round you see the anonymised group results and can reconsider your ratings. Statements that reach a pre-agreed level of agreement are taken as consensus.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-teal text-white text-sm font-bold flex items-center justify-center">4</span>
+            <div class="text-sm text-slate-700 leading-relaxed">
+              <p class="font-semibold text-slate-900">Results</p>
+              <p>The agreed statements will guide the design of the Full Automation challenge, and the results will be published. Areas where the panel does not agree will be reported too.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="text-sm text-slate-700 leading-relaxed mt-5">Please take part in every round if you can; we will contact you by email when each round opens. Your answers are kept in this browser as you go, so you can close the page and come back on the same device.</p>
+      </div>
+      <div class="flex items-center justify-between">
+        <button type="button" data-go="background" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← Background</button>
+        <button type="button" data-go="question" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold shadow-sm">Next: the question →</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. THE QUESTION                                               -->
+    <!-- ============================================================ -->
+    <section id="stage-question" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 3 of 3</p>
+        <!-- EDIT ME: question wording and prompts -->
+        <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-brand-navy mt-1">What would you want to see from a Full Automation challenge?</h2>
+        <div class="text-sm text-slate-600 leading-relaxed mt-3">
+          <p><span class="draft-flag">Draft text</span> Please answer in your own words, in as much or as little detail as you like. You might consider, for example:</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>which disease sites, techniques or clinical situations it should cover;</li>
+            <li>which parts of the planning workflow should be automated;</li>
+            <li>how automated plans should be judged, and by whom;</li>
+            <li>what evidence would make you trust an automated plan in your own clinic.</li>
+          </ul>
+        </div>
+        <label for="input-answer" class="sr-only">Your answer</label>
+        <textarea id="input-answer" rows="12" class="mt-5 w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-teal" placeholder="Type your answer here…"></textarea>
+        <div class="flex justify-end text-[11px] text-slate-400 mt-1"><span id="answer-count"></span></div>
       </div>
       <div id="submit-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800" role="alert"></div>
       <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
-        <button id="btn-review-back" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← Back to the statements</button>
-        <button id="btn-submit" type="button" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50">Submit my responses</button>
+        <button type="button" data-go="process" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← The Delphi process</button>
+        <button id="btn-submit" type="button" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50">Submit my answer</button>
       </div>
     </section>
 
     <!-- ============================================================ -->
-    <!-- DONE                                                          -->
+    <!-- 5. DONE                                                       -->
     <!-- ============================================================ -->
     <section id="stage-done" class="hidden space-y-5">
       <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 no-print">
-        <h2 class="text-xl font-bold text-emerald-900">Thank you — your Round <span class="js-round">1</span> responses have been submitted</h2>
-        <p data-show-round="1" class="text-sm text-emerald-900/80 mt-1">Keep a copy of your answers to compare with the group results in the next round.</p>
-        <p data-show-round="2" class="hidden text-sm text-emerald-900/80 mt-1">Thank you for taking part. The final results will be shared with the panel.</p>
+        <h2 class="text-xl font-bold text-emerald-900">Thank you — your Phase <span class="js-phase">1</span> answer has been submitted</h2>
+        <p class="text-sm text-emerald-900/80 mt-1">We will email you when the next round opens. If you want to add to your answer, you can edit it and submit again; we use your latest submission.</p>
         <div class="flex flex-wrap gap-3 mt-4">
-          <button id="btn-print" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold">Print or save as PDF</button>
+          <button id="btn-edit" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold">Edit my answer</button>
+          <button id="btn-print" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold">Print or save as PDF</button>
           <button id="btn-clear" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Remove my copy from this browser</button>
         </div>
-        <p id="clear-confirm" class="hidden text-xs text-slate-700 mt-3">This only removes the copy kept in this browser; your submitted responses are not affected.
+        <p id="clear-confirm" class="hidden text-xs text-slate-700 mt-3">This only removes the copy kept in this browser; your submitted answer is not affected.
           <button id="btn-clear-yes" type="button" class="font-semibold underline ml-1">Remove it</button>
         </p>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-card">
-        <h3 class="text-lg font-bold text-brand-navy">Your responses</h3>
+        <h3 class="text-lg font-bold text-brand-navy">Your answer</h3>
         <p id="done-meta" class="text-xs text-slate-500 mt-1"></p>
-        <div id="done-list" class="mt-5 space-y-6"></div>
+        <p id="done-question" class="text-sm font-semibold text-slate-900 mt-4"></p>
+        <p id="done-answer" class="text-sm text-slate-700 mt-2 whitespace-pre-line"></p>
       </div>
     </section>
   </main>
 
-  <script src="./app.js?v=2026-11-05"></script>
+  <script src="./app.js?v=2026-12-08"></script>
 </body>
 </html>
