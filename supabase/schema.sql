@@ -24,6 +24,12 @@ create table if not exists public.full_automation_responses (
 
 alter table public.full_automation_responses enable row level security;
 
+-- Newer Supabase projects no longer grant table access to the API roles
+-- automatically, so grant exactly what the page needs: INSERT only.
+revoke all on public.full_automation_responses from anon, authenticated;
+grant insert on public.full_automation_responses to anon;
+grant select, insert, update, delete on public.full_automation_responses to service_role;
+
 drop policy if exists "anon can insert" on public.full_automation_responses;
 create policy "anon can insert" on public.full_automation_responses
   for insert to anon with check (true);
@@ -50,3 +56,4 @@ order by participant_email, created_at desc;
 
 revoke all on public.full_automation_phase1_latest from anon, authenticated;
 revoke all on public.full_automation_participants from anon, authenticated;
+grant select on public.full_automation_phase1_latest, public.full_automation_participants to service_role;
