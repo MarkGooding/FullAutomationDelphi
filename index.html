@@ -101,7 +101,14 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 1 of 4</p>
         <h2 class="text-2xl font-bold text-brand-navy mt-1">Background to the project</h2>
         <!-- EDIT ME: background to the project (summary of the 2023 AUTO-RTP challenge, Radiother Oncol 2024;200:110513). -->
-        <!-- Infographic: the 2023 AUTO-RTP scan-to-plan challenge (Radiother Oncol 2024;200:110513) -->
+        
+        <p class="mt-3"><span class="draft-flag">Draft text</span></p>
+        <div class="text-sm text-slate-700 leading-relaxed mt-4 space-y-3">
+          <h3 class="text-base font-bold text-slate-900">The first challenge: can it be done?</h3>
+          <p>Over the past decade, auto-contouring and auto-planning have become widely available, but each automates only one step of the radiotherapy workflow. Previous challenges likewise tested single tasks, such as contouring or plan optimisation, in isolation. For the ESTRO Physics Workshop 2023, <em>“AI for the fully automated radiotherapy treatment chain”</em>, we ran a challenge to test the whole chain: from a planning CT scan to a deliverable treatment plan, with no human editing or checking along the way.</p>
+          <p>Prostate cancer was chosen as the test site because its target is anatomically defined. Participants received planning CTs for prostate-only, prostate-with-nodes and post-operative prostate-bed-with-nodes cases, with prescriptions based on the PIVOTAL and RADICALS-RT protocols. Their plans were scored against dose–volume objectives on consensus contours drawn by three experts, and radiation oncologists graded a sample of plans for clinical acceptability.</p>
+
+          <!-- Infographic: the 2023 AUTO-RTP scan-to-plan challenge (Radiother Oncol 2024;200:110513) -->
         <figure class="mt-4 rounded-2xl bg-brand-light border border-sky-100 p-4 sm:p-5" aria-label="Summary of the 2023 scan-to-plan challenge">
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p class="text-sm font-bold text-brand-navy">The 2023 scan-to-plan challenge at a glance</p>
@@ -186,20 +193,7 @@
             <p class="text-xs text-sky-100 leading-snug">Full automation from CT to plan is <strong class="text-white">technically feasible</strong>, but <strong class="text-white">trust</strong> remains the barrier to clinical use.</p>
           </div>
         </figure>
-        <p class="mt-3"><span class="draft-flag">Draft text</span></p>
-        <div class="text-sm text-slate-700 leading-relaxed mt-4 space-y-3">
-          <h3 class="text-base font-bold text-slate-900">The first challenge: can it be done?</h3>
-          <p>Over the past decade, auto-contouring and auto-planning have become widely available, but each automates only one step of the radiotherapy workflow. Previous challenges likewise tested single tasks, such as contouring or plan optimisation, in isolation. For the ESTRO Physics Workshop 2023, <em>“AI for the fully automated radiotherapy treatment chain”</em>, we ran a challenge to test the whole chain: from a planning CT scan to a deliverable treatment plan, with no human editing or checking along the way.</p>
-          <p>Prostate cancer was chosen as the test site because its target is anatomically defined. Participants received planning CTs for prostate-only, prostate-with-nodes and post-operative prostate-bed-with-nodes cases, with prescriptions based on the PIVOTAL and RADICALS-RT protocols. Their plans were scored against dose–volume objectives on consensus contours drawn by three experts, and radiation oncologists graded a sample of plans for clinical acceptability.</p>
-
-          <h3 class="text-base font-bold text-slate-900 pt-2">What we found</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Full automation is technically feasible.</strong> Twelve participants submitted 13 entries. The leading systems scored closely (76.2 to 77.3 out of 100).</li>
-            <li><strong>Plans did not always meet every objective.</strong> The top entry met 81.8% of minimum objectives on the expert contours, but met all of them in only one of ten cases.</li>
-            <li><strong>Contouring variation mattered.</strong> Nine of the 13 entries scored better when assessed on their own contours than on the expert contours. The difference was largest for target volumes and prostate-bed cases.</li>
-            <li><strong>Clinicians judged many plans usable.</strong> In about 40% of assessments, plans were rated clinically acceptable or needing only stylistic changes, and most of the rest needed only minor adjustments.</li>
-            <li><strong>The building blocks are already in clinics.</strong> Most auto-contouring tools used were cleared and in clinical use. Most auto-planning tools were commercially available, but fewer than half were in clinical use.</li>
-          </ul>
+          
           <p>The study concluded that full automation from CT to plan is technically possible, but that trust remains a barrier to clinical use. It also identified gaps that a future challenge should address, including the lack of a comparison with plans made by human planners, and a simplified scoring system that cannot fully capture clinical preference.</p>
 
           <h3 class="text-base font-bold text-slate-900 pt-2">The next challenge: what matters to clinicians?</h3>
