@@ -84,7 +84,7 @@
           </li>
           <li class="flex gap-4">
             <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">4</span>
-            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">Your answer</p><p>Answer one open question, in your own words: what would you want to see from a Full Automation challenge?</p></div>
+            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">Your suggestions</p><p>Suggest up to three short statements or questions about the evidence you would want from a Full Automation challenge.</p></div>
           </li>
         </ol>
       </div>
@@ -227,7 +227,7 @@
             <span class="shrink-0 w-9 h-9 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">1</span>
             <div class="text-sm text-slate-700 leading-relaxed">
               <p class="font-semibold text-slate-900">Phase 1 · Open question and statement suggestions <span class="ml-1 align-middle text-[10px] font-bold uppercase tracking-wider bg-amber-300 text-amber-950 rounded-full px-2 py-0.5">Now</span></p>
-              <p>You answer one open question in your own words: what would you want to see from a Full Automation challenge? You can describe what you would want to know, or suggest statements directly. There are no right or wrong answers.</p><p class="mt-1.5 text-xs text-slate-500">The study team will then cluster all the responses into themes and revise them into a set of clear statements for the next phase.</p>
+              <p>You suggest up to three short statements or questions, in your own words, about the evidence you would want from a Full Automation challenge. There are no right or wrong answers.</p><p class="mt-1.5 text-xs text-slate-500">The study team will then cluster all the responses into themes and revise them into a set of clear statements for the next phase.</p>
             </div>
           </li>
           <li class="flex gap-4">
@@ -348,24 +348,50 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 4 of 4</p>
         <!-- EDIT ME: question wording and prompts -->
-        <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-brand-navy mt-1">What would you want to see from a Full Automation challenge?</h2>
-        <div class="text-sm text-slate-600 leading-relaxed mt-3">
-          <p><span class="draft-flag">Draft text</span> Please answer in your own words, in as much or as little detail as you like. You might consider, for example:</p>
-          <ul class="list-disc pl-5 mt-2 space-y-1">
-            <li>which disease sites, techniques or clinical situations it should cover;</li>
-            <li>which parts of the planning workflow should be automated;</li>
+        <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-brand-navy mt-1">What evidence would you want from a Full Automation challenge?</h2>
+        <div class="text-sm text-slate-600 leading-relaxed mt-3 space-y-2">
+          <p><span class="draft-flag">Draft text</span> Please suggest <strong class="text-slate-800">up to three</strong> short statements or questions about the evidence you would want to see before using fully automated treatment planning.</p>
+          <p><strong class="text-slate-800">Keep each one brief</strong>: a single idea in a sentence or two. Short suggestions are easier to turn into statements for the next phase of the Delphi. <strong class="text-slate-800">Each box should be a distinct suggestion</strong>, not a continuation of another.</p>
+          <p>You might consider, for example:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>which disease sites, techniques or clinical situations the evidence should cover;</li>
+            <li>which parts of the planning workflow need to be shown to work;</li>
             <li>how automated plans should be judged, and by whom;</li>
-            <li>what evidence would make you trust an automated plan in your own clinic.</li>
+            <li>what evidence would make you trust an automated plan in your own clinic;</li>
+            <li>going further: what evidence would you need to trust a fully automated plan <strong class="text-slate-800">without direct human oversight</strong>?</li>
           </ul>
         </div>
-        <label for="input-answer" class="sr-only">Your answer</label>
-        <textarea id="input-answer" rows="12" class="mt-5 w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-teal" placeholder="Type your answer here…"></textarea>
-        <div class="flex justify-end text-[11px] text-slate-400 mt-1"><span id="answer-count"></span></div>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label for="input-suggestion-1" class="flex items-baseline justify-between text-sm font-medium text-slate-700 mb-1">
+              <span>Suggestion 1 <span class="text-red-500">*</span></span>
+              <span class="js-count text-[11px] font-normal text-slate-400" data-for="1"></span>
+            </label>
+            <textarea id="input-suggestion-1" data-suggestion="1" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-teal" placeholder="One statement or question…"></textarea>
+            <p class="js-long hidden text-[11px] text-amber-800 mt-1" data-for="1">This is quite long. Could it be a single, shorter point? Put any separate idea in another box.</p>
+          </div>
+          <div>
+            <label for="input-suggestion-2" class="flex items-baseline justify-between text-sm font-medium text-slate-700 mb-1">
+              <span>Suggestion 2 <span class="text-slate-400 font-normal">(optional)</span></span>
+              <span class="js-count text-[11px] font-normal text-slate-400" data-for="2"></span>
+            </label>
+            <textarea id="input-suggestion-2" data-suggestion="2" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-teal" placeholder="A different statement or question…"></textarea>
+            <p class="js-long hidden text-[11px] text-amber-800 mt-1" data-for="2">This is quite long. Could it be a single, shorter point? Put any separate idea in another box.</p>
+          </div>
+          <div>
+            <label for="input-suggestion-3" class="flex items-baseline justify-between text-sm font-medium text-slate-700 mb-1">
+              <span>Suggestion 3 <span class="text-slate-400 font-normal">(optional)</span></span>
+              <span class="js-count text-[11px] font-normal text-slate-400" data-for="3"></span>
+            </label>
+            <textarea id="input-suggestion-3" data-suggestion="3" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-teal" placeholder="A different statement or question…"></textarea>
+            <p class="js-long hidden text-[11px] text-amber-800 mt-1" data-for="3">This is quite long. Could it be a single, shorter point? Put any separate idea in another box.</p>
+          </div>
+        </div>
       </div>
       <div id="submit-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800" role="alert"></div>
       <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
         <button type="button" data-go="register" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← Your details</button>
-        <button id="btn-submit" type="button" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50">Submit my answer</button>
+        <button id="btn-submit" type="button" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50">Submit my suggestions</button>
       </div>
     </section>
 
@@ -374,26 +400,26 @@
     <!-- ============================================================ -->
     <section id="stage-done" class="hidden space-y-5">
       <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 no-print">
-        <h2 class="text-xl font-bold text-emerald-900">Thank you — your Phase <span class="js-phase">1</span> answer has been submitted</h2>
-        <p class="text-sm text-emerald-900/80 mt-1">We will email you when the next round opens. If you want to add to your answer, you can edit it and submit again; we use your latest submission.</p>
+        <h2 class="text-xl font-bold text-emerald-900">Thank you — your Phase <span class="js-phase">1</span> suggestions have been submitted</h2>
+        <p class="text-sm text-emerald-900/80 mt-1">We will email you when the next round opens. If you want to change your suggestions, you can edit them and submit again; we use your latest submission.</p>
         <div class="flex flex-wrap gap-3 mt-4">
-          <button id="btn-edit" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold">Edit my answer</button>
+          <button id="btn-edit" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold">Edit my suggestions</button>
           <button id="btn-print" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold">Print or save as PDF</button>
           <button id="btn-clear" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold">Remove my copy from this browser</button>
         </div>
-        <p id="clear-confirm" class="hidden text-xs text-slate-700 mt-3">This only removes the copy kept in this browser; your submitted answer is not affected.
+        <p id="clear-confirm" class="hidden text-xs text-slate-700 mt-3">This only removes the copy kept in this browser; your submitted suggestions are not affected.
           <button id="btn-clear-yes" type="button" class="font-semibold underline ml-1">Remove it</button>
         </p>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-card">
-        <h3 class="text-lg font-bold text-brand-navy">Your answer</h3>
+        <h3 class="text-lg font-bold text-brand-navy">Your suggestions</h3>
         <p id="done-meta" class="text-xs text-slate-500 mt-1"></p>
         <p id="done-question" class="text-sm font-semibold text-slate-900 mt-4"></p>
-        <p id="done-answer" class="text-sm text-slate-700 mt-2 whitespace-pre-line"></p>
+        <ol id="done-answer" class="text-sm text-slate-700 mt-2 list-decimal pl-5 space-y-2"></ol>
       </div>
     </section>
   </main>
 
-  <script src="./app.js?v=2026-12-08g"></script>
+  <script src="./app.js?v=2026-12-08h"></script>
 </body>
 </html>
