@@ -31,7 +31,7 @@ const CONFIG = {
   SHOW_DRAFT_FLAGS: true
 };
 const STORAGE_KEY = `delphi_fullauto_phase${CONFIG.PHASE}_${CONFIG.INSTRUMENT_VERSION}`;
-const STAGES = ['background', 'process', 'register', 'question', 'done'];
+const STAGES = ['intro', 'background', 'process', 'register', 'question', 'done'];
 const STEP_LABELS = { background: 'Background', process: 'The Delphi process', register: 'Register', question: 'Your answer' };
 
 // ============================================================================
@@ -43,7 +43,7 @@ let state = initialState();
 
 function initialState() {
   return {
-    stage: 'background',
+    stage: 'intro',
     attemptId: makeId(),
     phase: CONFIG.PHASE,
     participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', consent: false },
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindEvents();
   const saved = loadState();
   if (saved) state = saved;
-  if (!STAGES.includes(state.stage)) state.stage = 'background';
+  if (!STAGES.includes(state.stage)) state.stage = 'intro';
   // Never skip registration: the question needs a registered participant.
   if ((state.stage === 'question' || state.stage === 'done') && !state.registeredAt) state.stage = 'register';
   showStage(state.stage);
@@ -366,6 +366,6 @@ function bindEvents() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
     state = initialState();
     document.getElementById('clear-confirm').classList.add('hidden');
-    showStage('background');
+    showStage('intro');
   });
 }
