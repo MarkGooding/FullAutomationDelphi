@@ -55,19 +55,48 @@
     </nav>
 
     <!-- ============================================================ -->
-    <!-- 1. BACKGROUND                                                 -->
+    <!-- INTRODUCTION                                                  -->
     <!-- ============================================================ -->
-    <section id="stage-background" class="hidden space-y-5">
+    <section id="stage-intro" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Delphi study · Phase <span class="js-phase">1</span></p>
         <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">What do clinicians want from full automation of radiotherapy planning?</h2>
-        <p class="text-sm text-slate-500 mt-2">Background, the Delphi process, registration and one open question · Allow about 10 minutes</p>
+        <p class="text-sm text-slate-500 mt-2">Allow about 10 minutes</p>
         <div class="text-sm text-slate-700 leading-relaxed mt-4 prose-study">
-          <!-- EDIT ME: short welcome text -->
-          <p><span class="draft-flag">Draft text</span> Thank you for your interest in this study. We are asking clinicians and other radiotherapy professionals what they would want to see from a challenge that tests fully automated radiotherapy treatment planning. Over the next pages you can read some background to the project and how the Delphi process will work. If you would like to take part, you will then register so we know who is participating, and answer a single open question.</p>
+          <!-- EDIT ME: introduction -->
+          <p><span class="draft-flag">Draft text</span> Thank you for your interest in this study. It is being run by a working group of the ESTRO AI Focus Group, and we are inviting members of the ESTRO Clinical Focus Groups, particularly the Breast and Urology groups, to take part.</p>
+          <p>We want to find out what clinicians would want to see from a challenge that tests fully automated radiotherapy treatment planning. Your views will help shape how that challenge is designed.</p>
         </div>
-      </div>
 
+        <h3 class="text-sm font-bold text-slate-900 mt-6">What this first round involves</h3>
+        <ol class="mt-3 space-y-4">
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">1</span>
+            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">Background</p><p>Read a short background to the project.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">2</span>
+            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">The Delphi process</p><p>Read how the study will run over the coming rounds.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">3</span>
+            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">Register</p><p>If you would like to take part, give your name, email and a few details about your role.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold flex items-center justify-center">4</span>
+            <div class="text-sm text-slate-700 leading-relaxed"><p class="font-semibold text-slate-900">Your answer</p><p>Answer one open question, in your own words: what would you want to see from a Full Automation challenge?</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" data-go="background" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold shadow-sm">Start: background →</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 1. BACKGROUND                                                 -->
+    <!-- ============================================================ -->
+    <section id="stage-background" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-brand-teal">Step 1 of 4</p>
         <h2 class="text-2xl font-bold text-brand-navy mt-1">Background to the project</h2>
@@ -81,7 +110,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between">
-        <span></span>
+        <button type="button" data-go="intro" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">← Introduction</button>
         <button type="button" data-go="process" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-teal text-white text-sm font-semibold shadow-sm">Next: the Delphi process →</button>
       </div>
     </section>
@@ -264,6 +293,6 @@
     </section>
   </main>
 
-  <script src="./app.js?v=2026-12-08b"></script>
+  <script src="./app.js?v=2026-12-08c"></script>
 </body>
 </html>

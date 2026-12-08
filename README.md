@@ -7,6 +7,7 @@ copy of a previous Delphi study app; that study's content has been removed.
 
 ## Phase 1
 
+0. **Introduction**: who is running the study, who is invited, and the steps of this round.
 1. **Background** to the project.
 2. **The Delphi process**: how the study will run.
 3. **Register**: name, email, profession, years of experience, country, consent. Participants see what they are signing up to before registering.
