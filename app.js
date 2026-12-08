@@ -46,7 +46,7 @@ function initialState() {
     stage: 'intro',
     attemptId: makeId(),
     phase: CONFIG.PHASE,
-    participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', consent: false },
+    participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', affiliation: '', consent: false },
     answer: '',
     answerFirstAt: null,
     answerLastAt: null,
@@ -174,6 +174,7 @@ function renderRegister() {
   document.getElementById('input-profession-other').value = p.profession_other;
   document.getElementById('input-years').value = p.years;
   document.getElementById('input-country').value = p.country;
+  document.getElementById('input-affiliation').value = p.affiliation;
   document.getElementById('input-consent').checked = p.consent;
   toggleProfessionOther();
 }
@@ -225,6 +226,7 @@ function buildRow(event) {
     profession_other: p.profession === 'Other' ? p.profession_other : null,
     years_experience: p.years,
     country: p.country,
+    affiliation: p.affiliation || null,
     registered_at: state.registeredAt,
     client_saved_at: new Date().toISOString(),
     responses: answer
@@ -309,6 +311,7 @@ function bindEvents() {
       profession_other: val('input-profession-other'),
       years: val('input-years'),
       country: val('input-country'),
+      affiliation: val('input-affiliation'),
       consent: document.getElementById('input-consent').checked
     };
     const err = document.getElementById('form-error');
