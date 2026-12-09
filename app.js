@@ -29,7 +29,7 @@ const CONFIG = {
 
   // Shows the yellow "Draft text" flags on placeholder copy in index.html.
   // Set to false once the text has been finalised.
-  SHOW_DRAFT_FLAGS: true
+  SHOW_DRAFT_FLAGS: false
 };
 const STORAGE_KEY = `delphi_fullauto_phase${CONFIG.PHASE}_${CONFIG.INSTRUMENT_VERSION}`;
 const STAGES = ['intro', 'background', 'process', 'register', 'question', 'done'];
