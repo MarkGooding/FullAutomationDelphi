@@ -18,9 +18,9 @@ when they register and when they submit.
 
 ## Editing the text
 
-All participant-facing text is in `index.html`. Placeholder text is marked with an
-`<!-- EDIT ME -->` comment and shows a yellow **Draft text** flag on the page. When the
-text is final, set `SHOW_DRAFT_FLAGS: false` in `app.js`.
+All participant-facing text is in `index.html`; editable sections are marked with an
+`<!-- EDIT ME -->` comment. To flag new placeholder text on the page, wrap a label in
+`<span class="draft-flag">Draft text</span>` and set `SHOW_DRAFT_FLAGS: true` in `app.js`.
 
 If you change the question wording after the study opens, bump `INSTRUMENT_VERSION` in `app.js`.
 
