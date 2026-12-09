@@ -17,6 +17,7 @@ create table if not exists public.full_automation_responses (
   years_experience   text,
   country            text,
   affiliation        text,   -- optional; added 2026-12-08
+  estro_focus_group  text,   -- optional; added 2026-12-09 ('Other: <name>' when typed)
   registered_at      timestamptz,
   client_saved_at    timestamptz,
   responses          jsonb not null default '{}'::jsonb,  -- { "P1_Q1": { question, suggestions: [..up to 3], text, first_answered_at, last_answered_at } }
@@ -25,6 +26,7 @@ create table if not exists public.full_automation_responses (
 
 -- For a table created before affiliation was added:
 alter table public.full_automation_responses add column if not exists affiliation text;
+alter table public.full_automation_responses add column if not exists estro_focus_group text;
 
 alter table public.full_automation_responses enable row level security;
 
@@ -45,7 +47,8 @@ select distinct on (participant_email)
   participant_email, participant_name, profession, profession_other,
   years_experience, country, created_at as submitted_at,
   responses -> 'P1_Q1' ->> 'text' as answer,
-  affiliation
+  affiliation,
+  estro_focus_group
 from public.full_automation_responses
 where phase = 1 and event = 'submitted'
 order by participant_email, created_at desc;
@@ -56,7 +59,8 @@ create or replace view public.full_automation_participants
 select distinct on (participant_email)
   participant_email, participant_name, profession, profession_other,
   years_experience, country, min(created_at) over (partition by participant_email) as first_registered_at,
-  affiliation
+  affiliation,
+  estro_focus_group
 from public.full_automation_responses
 order by participant_email, created_at desc;
 
@@ -65,7 +69,7 @@ order by participant_email, created_at desc;
 create or replace view public.full_automation_phase1_suggestions
   with (security_invoker = true) as
 select l.participant_email, l.participant_name, l.profession, l.country, l.affiliation,
-       s.ordinality as suggestion_no, s.value as suggestion
+       s.ordinality as suggestion_no, s.value as suggestion, l.estro_focus_group
 from (
   select distinct on (participant_email) *
   from public.full_automation_responses

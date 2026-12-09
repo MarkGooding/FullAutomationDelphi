@@ -47,7 +47,7 @@ function initialState() {
     stage: 'intro',
     attemptId: makeId(),
     phase: CONFIG.PHASE,
-    participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', affiliation: '', consent: false },
+    participant: { name: '', email: '', profession: '', profession_other: '', years: '', country: '', focus_group: '', focus_group_other: '', affiliation: '', consent: false },
     answers: ['', '', ''], // one per suggestion box
     answerFirstAt: null,
     answerLastAt: null,
@@ -176,9 +176,18 @@ function renderRegister() {
   document.getElementById('input-profession-other').value = p.profession_other;
   document.getElementById('input-years').value = p.years;
   document.getElementById('input-country').value = p.country;
+  document.getElementById('input-focus-group').value = p.focus_group;
+  document.getElementById('input-focus-group-other').value = p.focus_group_other;
   document.getElementById('input-affiliation').value = p.affiliation;
   document.getElementById('input-consent').checked = p.consent;
   toggleProfessionOther();
+  toggleFocusGroupOther();
+}
+
+function toggleFocusGroupOther() {
+  const other = document.getElementById('input-focus-group').value === 'Other';
+  document.getElementById('focus-group-other-wrap').classList.toggle('hidden', !other);
+  document.getElementById('focus-group-other-wrap').classList.toggle('block', other);
 }
 
 function toggleProfessionOther() {
@@ -243,6 +252,8 @@ function buildRow(event) {
     profession_other: p.profession === 'Other' ? p.profession_other : null,
     years_experience: p.years,
     country: p.country,
+    // 'Other' with a name typed in is stored as 'Other: <name>'.
+    estro_focus_group: p.focus_group === 'Other' && p.focus_group_other ? `Other: ${p.focus_group_other}` : p.focus_group || null,
     affiliation: p.affiliation || null,
     registered_at: state.registeredAt,
     client_saved_at: new Date().toISOString(),
@@ -320,6 +331,7 @@ async function submitAnswer() {
 // ============================================================================
 function bindEvents() {
   document.getElementById('input-profession').addEventListener('change', toggleProfessionOther);
+  document.getElementById('input-focus-group').addEventListener('change', toggleFocusGroupOther);
 
   document.getElementById('register-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -331,6 +343,8 @@ function bindEvents() {
       profession_other: val('input-profession-other'),
       years: val('input-years'),
       country: val('input-country'),
+      focus_group: val('input-focus-group'),
+      focus_group_other: val('input-focus-group-other'),
       affiliation: val('input-affiliation'),
       consent: document.getElementById('input-consent').checked
     };

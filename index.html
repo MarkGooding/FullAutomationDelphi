@@ -281,7 +281,7 @@
           <summary class="px-4 py-3 text-sm font-semibold text-slate-700 cursor-pointer select-none">Privacy notice — how your data is used</summary>
           <div class="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed space-y-2 border-t border-slate-200">
             <!-- EDIT ME: privacy notice -->
-            <p>Your name, email, profession, years of experience, country, affiliation and responses will be kept for the duration of this project.</p>
+            <p>Your name, email, profession, years of experience, country, ESTRO Focus Group, affiliation and responses will be kept for the duration of this project.</p>
             <p>Your registration details, including your name and affiliation, will be used as part of any publication arising from this study, for example to list the members of the Delphi panel and to describe its make-up. Your individual responses will be reported anonymously and will not be linked to your name. Your email address will not be published.</p>
             <p>Your data can be deleted at any time on request.</p>
           </div>
@@ -327,6 +327,30 @@
             <label class="block">
               <span class="block text-sm font-medium text-slate-700 mb-1">Country of practice <span class="text-red-500">*</span></span>
               <input id="input-country" type="text" autocomplete="country-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            </label>
+            <label class="block">
+              <span class="block text-sm font-medium text-slate-700 mb-1">ESTRO Focus Group <span class="text-slate-400 font-normal">(optional)</span></span>
+              <select id="input-focus-group" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                <option value="">Select…</option>
+                <option>Breast</option>
+                <option>Urology</option>
+                <option>CNS</option>
+                <option>Gynaecology</option>
+                <option>Haemato-Oncology</option>
+                <option>Head &amp; Neck</option>
+                <option>Lower GI</option>
+                <option>Lung</option>
+                <option>Oligometastatic Disease</option>
+                <option>Skin &amp; Soft tissue</option>
+                <option>Upper GI</option>
+                <option>AI in RT</option>
+                <option value="Other">Other</option>
+                <option value="None">None</option>
+              </select>
+            </label>
+            <label id="focus-group-other-wrap" class="hidden sm:col-span-2">
+              <span class="block text-sm font-medium text-slate-700 mb-1">Which ESTRO Focus Group? <span class="text-slate-400 font-normal">(optional)</span></span>
+              <input id="input-focus-group-other" type="text" maxlength="200" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
             </label>
             <label class="block sm:col-span-2">
               <span class="block text-sm font-medium text-slate-700 mb-1">Affiliation <span class="text-slate-400 font-normal">(optional)</span></span>
@@ -429,6 +453,6 @@
     </section>
   </main>
 
-  <script src="./app.js?v=2026-12-09d"></script>
+  <script src="./app.js?v=2026-12-09e"></script>
 </body>
 </html>
