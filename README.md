@@ -33,6 +33,19 @@ If you change the question wording after the study opens, bump `INSTRUMENT_VERSI
 The view `full_automation_phase1_latest` gives the latest answer per participant;
 `full_automation_participants` lists everyone who registered.
 
+### Keeping the free-tier project awake
+
+Free Supabase projects pause after 7 days without activity. The workflow
+`.github/workflows/supabase-keep-alive.yml` calls the `keep_alive()` database function
+every Monday and Thursday (and on demand from the Actions tab). To set it up:
+
+1. Run `supabase/keep_alive.sql` in the SQL Editor (it is also at the end of `schema.sql`).
+2. Add two repository secrets (Settings > Secrets and variables > Actions):
+   `SUPABASE_URL` (e.g. `https://<ref>.supabase.co`) and `SUPABASE_ANON_KEY` (the publishable key).
+
+GitHub turns off scheduled workflows after 60 days with no repository activity; re-enable it
+from the Actions tab if that happens.
+
 ## Running locally
 
 ```

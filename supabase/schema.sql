@@ -85,3 +85,15 @@ grant select on public.full_automation_phase1_suggestions to service_role;
 revoke all on public.full_automation_phase1_latest from anon, authenticated;
 revoke all on public.full_automation_participants from anon, authenticated;
 grant select on public.full_automation_phase1_latest, public.full_automation_participants to service_role;
+
+-- Keep-alive function for the scheduled GitHub Action (also in supabase/keep_alive.sql).
+create or replace function public.keep_alive()
+returns int
+language sql
+stable
+security invoker
+set search_path = ''
+as $$ select 1 $$;
+
+revoke all on function public.keep_alive() from public, anon, authenticated;
+grant execute on function public.keep_alive() to anon;
